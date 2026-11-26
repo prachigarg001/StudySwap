@@ -78,4 +78,6 @@ Foreign-key enforcement is enabled on each SQLite connection. Bookings persist i
 
 ## Tests and evidence
 
-Run `npm test` to exercise normal booking, invalid sessions, duplicates, full-session conflicts and the unchanged confirmed count, cancellation/rebooking, persistence across API/database restart, concurrent final-seat requests, and direct-write trigger enforcement. Test results are saved in [evidence/test-results.txt](./evidence/test-results.txt) after a local run.
+Run `npm test` to exercise normal booking, invalid sessions, duplicates, full-session conflicts and the unchanged confirmed count, cancellation/rebooking, persistence across API/database restart, concurrent final-seat requests, and direct-write trigger enforcement. Test results are saved in [evidence/test-results.txt](./evidence/test-results.txt); recorded API scenarios are in [evidence/final-api-audit.json](./evidence/final-api-audit.json).
+
+Submission screenshots are stored in `evidence/`: [home](./evidence/studyswap-home.png), [session details](./evidence/session-details.png), [booking management](./evidence/booking-management.png), and [API 409 evidence](./evidence/api-409-response.png).

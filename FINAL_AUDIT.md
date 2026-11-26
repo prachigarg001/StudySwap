@@ -19,7 +19,7 @@ Audit date: 2026-11-27
   - Health, sessions, session details, booking list, booking creation, and cancellation endpoints returned their expected success codes.
 - The local SQLite database and its backup both passed `PRAGMA integrity_check` (`ok`). The backup is at `C:\Users\Prachi Garg\.copilot\session-state\e5746e30-dd25-4412-98eb-27d7b9dc55cb\files\studyswap-before-final-audit.sqlite`. The backup contains the same rows as the source database.
 - Updated `.gitignore` to exclude `.env.*` as well as `.env` and SQLite files. No environment files were found in the project tree; the local SQLite database is ignored by Git.
-- GitHub preparation created the requested initial commit, `93dedf8` (`Initial commit: StudySwap full-stack booking application`), with 28 appropriate project files. The worktree is clean; no push has been made.
+- GitHub preparation created the requested initial commit, `93dedf8` (`Initial commit: StudySwap full-stack booking application`), with 28 appropriate project files, and published it to `origin/main`. The supplied screenshot evidence is included in this submission update.
 
 ## Local database inspection
 
@@ -36,16 +36,15 @@ There are exactly three confirmed bookings for capacity three. These rows were i
 
 ## Remaining issues
 
-- **GitHub publication:** the local initial commit is ready, but the branch has no configured upstream (`origin/main [gone]`). Publishing remains pending user confirmation; no push was made.
+- **GitHub publication:** the branch tracks `origin/main`; the supplied screenshot evidence is being published with this update.
 - **Local demo state:** decide whether to retain the inspected local bookings or prepare a clean demo database. A verified backup exists; the current database has intentionally been left untouched.
-- **Optional visual evidence:** no screenshot file is stored in `evidence/`. The frontend was rendered and inspected, but a screenshot should be saved if the submission rubric expects image evidence.
 - **Alias case-folding scope:** duplicate comparison uses SQLite's built-in `lower()`, which case-folds ASCII letters only. This behavior is now documented. If aliases must be case-insensitive for non-ASCII alphabets too, Unicode-aware normalization and a corresponding database constraint/test are still needed.
 
 ## Missing deliverables
 
 - No required code, schema, seed, README, API contract, entity diagram, or automated booking tests are missing.
 - No Starter Kit files or CSVs were present to incorporate.
-- A saved UI screenshot is not present; see the optional visual-evidence item above.
+- All supplied screenshots are stored in `evidence/`; no screenshot evidence remains outstanding.
 
 ## Test results
 
@@ -61,13 +60,13 @@ There are exactly three confirmed bookings for capacity three. These rows were i
 | Restart persistence | Passed; rows were available after database/API reopen |
 | Concurrent last-seat requests | 1 success, 3 conflicts; confirmed count remained at capacity |
 | Local/backup SQLite integrity | Both `ok`; row contents matched |
-| Git hygiene | SQLite and `.env`/`.env.*` ignored; no environment files found; source remains untracked |
+| Git hygiene | SQLite and `.env`/`.env.*` ignored; no environment files found; project is tracked on `main` |
 
 ## Final submission checklist
 
 - [x] Stage and commit/include the project files in the requested initial commit.
-- [ ] Push to GitHub only after explicit confirmation.
+- [x] Push the initial application commit to GitHub after user confirmation.
+- [x] Add and publish the supplied screenshots in `evidence/` for the internship submission.
 - [ ] Decide whether the local full Algebra demo data should be retained or replaced with a clean database; preserve the verified backup if changing it.
-- [ ] Save a UI screenshot to `evidence/` if the evaluator requires screenshot evidence.
 - [ ] If non-ASCII aliases must compare case-insensitively, implement Unicode normalization and add a focused test; otherwise the documented ASCII behavior is explicit.
 - [x] Database schema, seed SQL, API documentation, entity diagram, automated tests, test evidence, and final API scenario evidence are present.
