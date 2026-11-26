@@ -1,0 +1,18 @@
+﻿
+> studyswap@1.0.0 test
+> node --test
+
+✔ creates bookings, validates sessions, and rejects duplicate active aliases (348.7778ms)
+✔ rejects a fourth booking and leaves exactly three confirmed seats occupied (78.1758ms)
+✔ cancellation frees a seat and permits a later booking (104.4616ms)
+✔ persists bookings when the database connection and API server restart (67.0049ms)
+✔ only one simultaneous request takes the final available seat (155.7515ms)
+✔ database capacity trigger rejects direct writes outside the API (79.9241ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1567.2751

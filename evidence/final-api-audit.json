@@ -1,0 +1,81 @@
+{
+  "executedAt": "2026-11-26T19:00:23.321Z",
+  "scenarios": {
+    "endpoints": {
+      "healthStatus": 200,
+      "sessionsStatus": 200,
+      "seededSessions": [
+        {
+          "id": "S1",
+          "title": "Algebra",
+          "capacity": 3
+        },
+        {
+          "id": "S2",
+          "title": "Resume Review",
+          "capacity": 2
+        },
+        {
+          "id": "S3",
+          "title": "Python",
+          "capacity": 4
+        }
+      ],
+      "sessionDetailsStatus": 200
+    },
+    "booking": {
+      "postStatus": 201,
+      "booking": {
+        "id": 1,
+        "sessionId": "S1",
+        "alias": "AuditOwl",
+        "status": "confirmed",
+        "createdAt": "2026-11-26 19:00:23"
+      },
+      "getBookingsStatus": 200,
+      "getBookingsCount": 1
+    },
+    "cancellation": {
+      "deleteStatus": 200,
+      "response": {
+        "id": 1,
+        "sessionId": "S1",
+        "alias": "AuditOwl",
+        "status": "cancelled"
+      },
+      "availableSeatsAfterCancellation": 3
+    },
+    "overbooking": {
+      "firstThreeStatuses": [
+        201,
+        201,
+        201
+      ],
+      "fourthBookingStatus": 409,
+      "fourthBookingResponse": {
+        "error": "session_full",
+        "message": "This session has no places left."
+      },
+      "confirmedBookingsAfterRejection": 3
+    },
+    "restartPersistence": {
+      "closeAndReopen": true,
+      "getBookingsStatus": 200,
+      "persistedRows": 4,
+      "persistedConfirmedS1": 3,
+      "persistedCancelledRows": 1
+    },
+    "concurrentLastSeat": {
+      "requestStatuses": [
+        201,
+        409,
+        409,
+        409
+      ],
+      "successfulRequests": 1,
+      "conflictRequests": 3,
+      "confirmedBookingsAfterRace": 2
+    }
+  },
+  "result": "PASS"
+}
